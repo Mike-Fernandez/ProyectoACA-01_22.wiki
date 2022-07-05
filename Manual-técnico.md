@@ -1,4 +1,4 @@
-#Tabla de contenidos
+# Tabla de contenidos
 
 # 1. Bases teoricas 
 El modelo utilizado para nuestra aplicacion web de OCR fue entrenado por medio de una NN(Neural Network) la cual en si posee tres capas diferentes las cuales son:
