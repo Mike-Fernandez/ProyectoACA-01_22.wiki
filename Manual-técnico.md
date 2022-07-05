@@ -10,7 +10,10 @@ El modelo utilizado para nuestra aplicacion web de OCR fue entrenado por medio d
 La Convolutional Neural Network esta compuesta de una serie de capas, a estas se les proporciona las imagenes como input las cuales son procesadas por las primeras dos capas por un kernel de tamaño matricial 5X5 y luego por las siguientes tres capas por una matriz de tamaño 3X3. Luego se aplica la función RELU la cual es una funcion no lineal que ayuda a minimizar el poder de computo necesario a la hora de usar CNN impidiendo su crecimiento exponencial por un incremento o crecimiento lineal, al final de todo proceso la salida que proporciona el CNN es una matriz de tamaño 32X256, la cual sera utilizada por los siguientes procesos.
 
 ## RNN
+Pare este paso se utilizó la implementacion del RNN llanada Long-Short Term memory, la cual prociona un entrenamiento mas robusto que el de una RNN básica. Al finalizar se da una salida de una matriz tamaño 32X80 el cual tiene mappeadas las secuencias realizadas por el RNN. El data set utilizado para el entrenamiento de la Neural Network fue el [IAM DATASET](https://fki.tic.heia-fr.ch/databases/iam-handwriting-database) el cual nos proporciona 79 caracteres del idioma inglés, adicionalmente se necesita de un caracter mas que será utilizado por el CTC, este es el espacio en blanco.
 
+## CTC
+Al entrenar la Neural Network, al paso de CTC solo se le es dado la salida generada por el RNN, la cual es una matriz de 32X80, esta junto con el **ground truth text** y con ello este computa el **loss value**. Con ambas entradas el CTC es capaz de depurar el texto final eliminando abiguedades como letras repetidas que en realidad no existen. una de las limitantes de este es que los textos que pueden ser reconocidos no pueden tener mas de 32 caracteres 
 
 # 2. Dependencias necesarias
 
