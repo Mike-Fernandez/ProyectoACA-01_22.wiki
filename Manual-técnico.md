@@ -1,8 +1,8 @@
 # Tabla de contenidos
-1. Bases teóricas
-2. Dependencias necesarias
-3. Agregando un modelo
-4. Desarrollo de la página web 
+1. [Bases teóricas](https://github.com/Mike-Fernandez/ProyectoACA-01_22/wiki/Manual-t%C3%A9cnico#1-bases-te%C3%B3ricas)
+2. [Dependencias necesarias](https://github.com/Mike-Fernandez/ProyectoACA-01_22/wiki/Manual-t%C3%A9cnico#2-dependencias-necesarias)
+3. [Agregando un modelo](https://github.com/Mike-Fernandez/ProyectoACA-01_22/wiki/Manual-t%C3%A9cnico#3-agregando-un-modelo)
+4. [Desarrollo de la página web](https://github.com/Mike-Fernandez/ProyectoACA-01_22/wiki/Manual-t%C3%A9cnico#4-desarrollo-de-la-p%C3%A1gina-web) 
 
 # 1. Bases teóricas 
 El modelo utilizado para nuestra aplicación web de OCR fue entrenado por medio de una NN(Neural Network) la cual en si posee tres capas diferentes las cuales son:
@@ -11,13 +11,13 @@ El modelo utilizado para nuestra aplicación web de OCR fue entrenado por medio 
 * **CTC(connectionist temporal classification)**
 
 ## CNN
-La Convolutional Neural Network esta compuesta de una serie de capas, a estas se les proporciona las imagenes como input las cuales son procesadas por las primeras dos capas por un kernel de tamaño matricial 5X5 y luego por las siguientes tres capas por una matriz de tamaño 3X3. Luego se aplica la función RELU la cual es una funcion no lineal que ayuda a minimizar el poder de computo necesario a la hora de usar CNN impidiendo su crecimiento exponencial por un incremento o crecimiento lineal, al final de todo proceso la salida que proporciona el CNN es una matriz de tamaño 32X256, la cual sera utilizada por los siguientes procesos.
+La Convolutional Neural Network esta compuesta de una serie de capas, a estas se les proporciona las imágenes como input las cuales son procesadas por las primeras dos capas por un kernel de tamaño matricial 5X5 y luego por las siguientes tres capas por una matriz de tamaño 3X3. Luego se aplica la función RELU la cual es una función no lineal que ayuda a minimizar el poder de computo necesario a la hora de usar CNN impidiendo su crecimiento exponencial por un incremento o crecimiento lineal, al final de todo proceso la salida que proporciona el CNN es una matriz de tamaño 32X256, la cual sera utilizada por los siguientes procesos.
 
 ## RNN
-Pare este paso se utilizó la implementacion del RNN llanada Long-Short Term memory, la cual prociona un entrenamiento mas robusto que el de una RNN básica. Al finalizar se da una salida de una matriz tamaño 32X80 el cual tiene mappeadas las secuencias realizadas por el RNN. El data set utilizado para el entrenamiento de la Neural Network fue el [IAM DATASET](https://fki.tic.heia-fr.ch/databases/iam-handwriting-database) el cual nos proporciona 79 caracteres del idioma inglés, adicionalmente se necesita de un caracter mas que será utilizado por el CTC, este es el espacio en blanco.
+Pare este paso se utilizó la implementación del RNN llanada Long-Short Term memory, la cual proporciona un entrenamiento más robusto que el de una RNN básica. Al finalizar se da una salida de una matriz tamaño 32X80 el cual tiene mappeadas las secuencias realizadas por el RNN. El data set utilizado para el entrenamiento de la Neural Network fue el [IAM DATASET](https://fki.tic.heia-fr.ch/databases/iam-handwriting-database) el cual nos proporciona 79 caracteres del idioma inglés, adicionalmente se necesita de un carácter mas que será utilizado por el CTC, este es el espacio en blanco.
 
 ## CTC
-Al entrenar la Neural Network, al paso de CTC solo se le es dado la salida generada por el RNN, la cual es una matriz de 32X80, esta junto con el **ground truth text** y con ello este computa el **loss value**. Con ambas entradas el CTC es capaz de depurar el texto final eliminando abiguedades como letras repetidas que en realidad no existen. una de las limitantes de este es que los textos que pueden ser reconocidos no pueden tener mas de 32 caracteres 
+Al entrenar la Neural Network, al paso de CTC solo se le es dado la salida generada por el RNN, la cual es una matriz de 32X80, esta junto con el **ground truth text** y con ello este computa el **loss value**. Con ambas entradas el CTC es capaz de depurar el texto final eliminando ambigüedades como letras repetidas que en realidad no existen. una de las limitantes de este es que los textos que pueden ser reconocidos no pueden tener mas de 32 caracteres 
 
 # 2. Dependencias necesarias
 
@@ -47,7 +47,7 @@ TensorFlow es una biblioteca de código abierto para la computación numérica y
 Flask es un “micro” Framework escrito en Python y concebido para facilitar el desarrollo de Aplicaciones Web bajo el patrón MVC.
 
 # 3. Agregando un modelo
-Se debe descargar el modelo del repositorio originial para leer líneas denominado "Model trained on text line images", y posteriormente descomprimirse en la carpeta model
+Se debe descargar el modelo del [repositorio original](https://github.com/githubharald/SimpleHTR) para leer líneas denominado "Model trained on text line images", y posteriormente descomprimirse en la carpeta model
 
 # 4. Desarrollo de la página web 
 Para el desarrollo de la página web se opto por utilizar el framework [Flask](https://flask.palletsprojects.com/en/2.1.x/) ya que este es secillo de utilizar y esta escrito en python como el modelo que se utilizó.
@@ -59,9 +59,9 @@ from werkzeug.utils import secure_filename
 from main import char_list_from_file, infer
 from model import DecoderType, Model
 ```
-El siguiente código cuando este se inicializa se manda una peticion **GET** y este renderiza el formulario, luego cuando el usuario envia una imagen y presiona el boton de enviar el hace petición del metodo **POST** el cual puede caer en cualquiera de los 3 casos. 
-* El primer caso checkea si la peticion post tiene la parte del file
-* El segundo checkea si el file enviado tiene un nombre vacio, si es asi este el navegador le pone une.
+El siguiente código cuando este se inicializa se manda una peticion **GET** y este renderiza el formulario, luego cuando el usuario envía una imagen y presiona el botón de enviar el hace petición del método **POST** el cual puede caer en cualquiera de los 3 casos. 
+* El primer caso checkea si la petición post tiene la parte del file
+* El segundo checkea si el file enviado tiene un nombre vacío, si es así este el navegador le pone une.
 * El ultimo caso lo que hace es checkear si el filename es valido, lo guarda y este es el archivo al cual se le aplica el modelo.
 ```python
 @app.route('/', methods=['GET', 'POST'])
