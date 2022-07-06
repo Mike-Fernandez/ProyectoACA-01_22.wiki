@@ -1,7 +1,11 @@
 # Tabla de contenidos
+1. Bases teóricas
+2. Dependencias necesarias
+3. Agregando un modelo
+4. Desarrollo de la página web 
 
-# 1. Bases teoricas 
-El modelo utilizado para nuestra aplicacion web de OCR fue entrenado por medio de una NN(Neural Network) la cual en si posee tres capas diferentes las cuales son:
+# 1. Bases teóricas 
+El modelo utilizado para nuestra aplicación web de OCR fue entrenado por medio de una NN(Neural Network) la cual en si posee tres capas diferentes las cuales son:
 * **CNN(Convolutional Neural Network)**
 * **RNN(Recurrent Neural Network)**
 * **CTC(connectionist temporal classification)**
@@ -18,30 +22,13 @@ Al entrenar la Neural Network, al paso de CTC solo se le es dado la salida gener
 # 2. Dependencias necesarias
 
 * OpenCV para Python 4.6.0.66
-Se instala con el comando "pip install opencv-python"
-
-* editdistance 0.6.0
-Se instala con el comando "pip install editdistance"
-Microsoft Visual C++ 14.0+ es requerido. 
-Se debe instalar en "Microsoft C++ Build Tools": https://visualstudio.microsoft.com/visual-cpp-build-tools/
-
+* Editdistance 0.6.0
 * path 16.4.0
-Se instala con el comando "pip install path"
-
 * lmdb 1.3.0
-Se instala con el comando "pip install lmdb"
-
 * matplotlib 3.2.1
-Se instala con el comando "pip install matplotlib==3.2.1"
-
 * numpy 1.19.5
-Se instala con el comando "pip install numpy==1.19.5"
-
 * tensorflow 2.4.0
-Se instala con el comando "pip install tensorflow"
-
 * Flask 2.1.2
-Se instala con el comando "pip install Flask"
 
 # 3. Agregando un modelo
 Se debe descargar el modelo del repositorio originial para leer líneas denominado "Model trained on text line images", y posteriormente descomprimirse en la carpeta model
