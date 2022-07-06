@@ -86,6 +86,7 @@ def upload_file():
             return redirect(url_for('infer_uploads'))
     return render_template('home.html')
 ```
+Luego con con @app.route se utiliza infer para subir el archivo que se utilizará para aplicar el modelo. El modelo busca el archivo al y luego despliega el texto predecido en la siguiente ventana de la página
 ```python
 @app.route('/infer', methods=['GET'])
 def infer_uploads():
