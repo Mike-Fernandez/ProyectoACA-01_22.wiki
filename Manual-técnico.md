@@ -43,7 +43,7 @@ Proporciona un poderoso objeto de matriz N-dimensional, funciones sofisticadas (
 * **tensorflow 2.4.0**
 TensorFlow es una biblioteca de código abierto para la computación numérica y Machine Learning a gran escala. TensorFlow reúne una serie de modelos y algoritmos de Machine Learning y Deep Learning y los hace útiles mediante una metáfora común. Utiliza Python para proporcionar una práctica API para crear aplicaciones con el marco de trabajo, a la vez que ejecuta esas aplicaciones en C++ de alto rendimiento.
 
-* Flask 2.1.2
+* **Flask 2.1.2**
 Flask es un “micro” Framework escrito en Python y concebido para facilitar el desarrollo de Aplicaciones Web bajo el patrón MVC.
 
 # 3. Agregando un modelo
