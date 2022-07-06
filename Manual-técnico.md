@@ -69,13 +69,10 @@ def upload_file():
     print(path)
     print(UPLOAD_FOLDER)
     if request.method == 'POST':
-        # check if the post request has the file part
         if 'file' not in request.files:
             flash('No file part')
             return redirect(request.url)
         file = request.files['file']
-        # If the user does not select a file, the browser submits an
-        # empty file without a filename.
         if file.filename == '':
             flash('No selected file')
             return redirect(request.url)
@@ -85,9 +82,17 @@ def upload_file():
             file.save(archivo)
             os.environ["img_file"] = archivo
             unArchivo = os.path.join(path,'uploads',filename)
-            #return redirect(url_for('download_file', name=filename))
             session['filepath'] = archivo
             return redirect(url_for('infer_uploads'))
     return render_template('home.html')
 ```
-
+```python
+@app.route('/infer', methods=['GET'])
+def infer_uploads():
+    print("un archivo")
+    print(unArchivo)
+    model = Model(char_list_from_file(), DecoderType.BestPath, must_restore=True)
+    archivo = session.get('filepath',None)
+    texto = infer(model, archivo)
+    return render_template('predicted.html', texto=texto)
+```
