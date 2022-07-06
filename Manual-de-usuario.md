@@ -16,6 +16,7 @@ La imagen anterior da como resultado **I want a dog**
 
 * Evitar utilizar paginas de colores o con fondo diferente al blanco
  <img src="https://user-images.githubusercontent.com/54159308/177468187-475ff802-3476-410b-9507-0326af9bbd21.jpg" alt="Forma incorrecta" width="200"/>
+
 * Utilizar frases de menor tamaño a 32 caracteres
 
 # Formato de la página web
