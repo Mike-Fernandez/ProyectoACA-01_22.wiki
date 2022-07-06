@@ -50,5 +50,44 @@ Flask es un “micro” Framework escrito en Python y concebido para facilitar e
 Se debe descargar el modelo del repositorio originial para leer líneas denominado "Model trained on text line images", y posteriormente descomprimirse en la carpeta model
 
 # 4. Desarrollo de la página web 
-
+Para el desarrollo de la página web se opto por utilizar el framework [Flask](https://flask.palletsprojects.com/en/2.1.x/) ya que este es secillo de utilizar y esta escrito en python como el modelo que se utilizó.
+Para el funcionamiento de este programa en el archivo programa.py se importaron las siguientes dependencias:
+```python
+import os
+from flask import Flask, flash, request, redirect, url_for,send_from_directory, session, render_template
+from werkzeug.utils import secure_filename
+from main import char_list_from_file, infer
+from model import DecoderType, Model
+```
+El siguiente código cuando este se inicializa se manda una peticion **GET** y este renderiza el formulario, luego cuando el usuario envia una imagen y presiona el boton de enviar el hace petición del metodo **POST** el cual puede caer en cualquiera de los 3 casos. 
+* El primer caso checkea si la peticion post tiene la parte del file
+* El segundo checkea si el file enviado tiene un nombre vacio, si es asi este el navegador le pone une.
+* El ultimo caso lo que hace es checkear si el filename es valido, lo guarda y este es el archivo al cual se le aplica el modelo.
+```python
+@app.route('/', methods=['GET', 'POST'])
+def upload_file():
+    print(path)
+    print(UPLOAD_FOLDER)
+    if request.method == 'POST':
+        # check if the post request has the file part
+        if 'file' not in request.files:
+            flash('No file part')
+            return redirect(request.url)
+        file = request.files['file']
+        # If the user does not select a file, the browser submits an
+        # empty file without a filename.
+        if file.filename == '':
+            flash('No selected file')
+            return redirect(request.url)
+        if file and allowed_file(file.filename):
+            filename = secure_filename(file.filename)
+            archivo = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+            file.save(archivo)
+            os.environ["img_file"] = archivo
+            unArchivo = os.path.join(path,'uploads',filename)
+            #return redirect(url_for('download_file', name=filename))
+            session['filepath'] = archivo
+            return redirect(url_for('infer_uploads'))
+    return render_template('home.html')
+```
 
